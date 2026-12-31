@@ -1,0 +1,64 @@
+study:
+  title: "Large-scale climate-mode modulation and secular trends of global atmospheric rivers, lightning, and precipitation extremes"
+  target_journal: "JGR: Atmospheres"
+  mode: "pure_process_analysis" # strictly no ML/SHAP
+  domain: "global_90S_90N"
+  primary_period: "1980-2025" # 46 yr satellite era (PanLu + ERA5 + climate indices)
+  extended_ar_period: "1940-2025" # 86 yr PanLu global AR mask already on disk
+  lightning_overlap_period: "2010-2025" # 16 yr WGLC + PanLu overlap (sensitivity/contextual)
+
+data_sources:
+  panlu_ar_mask:
+    path: "/Users/venu/Library/CloudStorage/GoogleDrive-venux4@gmail.com/My Drive/Publishing/Working/Global-AR-Lightning-JGR/data/raw/panlu/PanLu_ERA5_0p25deg_6hourly_AR_mask_1940-2025.nc"
+    resolution: "0.25 deg, 6-hourly"
+    coverage: "1940-2025, 90S-90N (excl. 5S-5N)"
+  paper2_ar_precip_uu_ns:
+    path: "/Users/venu/Library/CloudStorage/GoogleDrive-venux4@gmail.com/My Drive/Publishing/Working/Global-AR-Precip-Types-JGR/data/processed/ar_precip_types_uu_ns.parquet"
+    coverage: "1980-2025, 165,600 AR cells with UU AR scale (NS)"
+  climate_indices_to_fetch:
+    - name: "ONI / Nino3.4"
+      source: "NOAA CPC / PSL"
+      role: "ENSO (El Nino / Neutral / La Nina)"
+    - name: "DMI"
+      source: "NOAA PSL / BoM"
+      role: "Indian Ocean Dipole (IOD+ / Neutral / IOD-)"
+    - name: "NAO"
+      source: "NOAA CPC"
+      role: "North Atlantic Oscillation (NAO+ / Neutral / NAO-)"
+    - name: "SAM / AAO"
+      source: "NOAA CPC"
+      role: "Southern Annular Mode (SAM+ / Neutral / SAM-)"
+    - name: "MJO RMM1/RMM2"
+      source: "BoM / PSL"
+      role: "Madden-Julian Oscillation (Phases 1-8, amp >= 1.0)"
+    - name: "PNA / AO"
+      source: "NOAA CPC"
+      role: "Optional secondary Pacific/Arctic modes"
+
+ar_scale:
+  name: "Uppsala University AR scale (NS)"
+  citation: "Thandlam, Sahlee, & Rutgersson (2025, submitted)"
+  ivt_tiers_kg_m1_s1: [0, 150, 300, 600, 900, 1200]
+  duration_bins_h: [0, 24, 48, 72]
+
+regions:
+  WNA: [25, 62, -135, -105]
+  ENA: [25, 55, -90, -58]
+  EUR: [35, 72, -15, 30]
+  HMA: [15, 42, 65, 105]
+  EA:  [20, 52, 105, 148]
+  SAM: [-58, -15, -80, -45]
+  SAF: [-42, -15, 10, 45]
+  ANZ: [-50, -15, 110, 179]
+
+spatiotemporal_stratification:
+  spatial: ["global_90S_90N", "8_AR_prone_regions", "NH_vs_SH", "lat_bands", "land_vs_ocean"]
+  temporal: ["months_or_seasons", "DJF_MAM_JJA_SON", "decades_1940s_2020s", "annual_trends_TheilSen_MK"]
+  interactions: ["Mode x Season", "Mode x Region", "Mode x UU_AR_Scale", "ENSO x IOD", "ENSO x SAM/NAO"]
+
+outputs:
+  figures_dir: "figures"
+  processed_dir: "data/processed"
+  manuscript_dir: "manuscript"
+  dpi: 300
+  map_standard: "Cartopy coastlines + country borders + full globe 90S-90N + body-matched colorbars"

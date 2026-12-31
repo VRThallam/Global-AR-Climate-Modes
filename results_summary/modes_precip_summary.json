@@ -1,0 +1,13 @@
+{
+  "n_ar_cells": 165600,
+  "mjo_active_cells": 102600,
+  "mjo_inactive_cells": 56700,
+  "modes_analyzed": [
+    "ENSO (Ni\u00f1o 3.4)",
+    "IOD (DMI)",
+    "NAO",
+    "SAM (AAO)",
+    "PNA",
+    "AO"
+  ]
+}

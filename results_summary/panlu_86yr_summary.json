@@ -1,0 +1,9 @@
+{
+  "n_years": 86,
+  "n_months": 1032,
+  "n_days": 31412,
+  "global_mean_ar_area_pct": 8.24,
+  "nh_mean_ar_area_pct": 6.887,
+  "sh_mean_ar_area_pct": 9.64,
+  "runtime_s": 1215.0
+}

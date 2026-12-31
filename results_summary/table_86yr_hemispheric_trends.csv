@@ -1,0 +1,4 @@
+series,mean_pct,slope_per_dec,p_value
+Global,8.24,0.2877,6.153e-25
+NH,6.887,0.1689,3.055e-15
+SH,9.64,0.3871,4.907e-24

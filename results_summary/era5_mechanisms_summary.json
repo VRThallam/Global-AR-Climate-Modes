@@ -1,0 +1,34 @@
+{
+  "nino34": {
+    "n_pos": 15,
+    "n_neg": 15,
+    "msl_min_hpa": -15.1,
+    "msl_max_hpa": 13.5,
+    "tcwv_min": -14.0,
+    "tcwv_max": 22.8
+  },
+  "nao": {
+    "n_pos": 15,
+    "n_neg": 15,
+    "msl_min_hpa": -26.1,
+    "msl_max_hpa": 16.8,
+    "tcwv_min": -12.8,
+    "tcwv_max": 14.2
+  },
+  "dmi": {
+    "n_pos": 15,
+    "n_neg": 15,
+    "msl_min_hpa": -12.1,
+    "msl_max_hpa": 17.1,
+    "tcwv_min": -14.6,
+    "tcwv_max": 11.3
+  },
+  "sam": {
+    "n_pos": 15,
+    "n_neg": 15,
+    "msl_min_hpa": -30.8,
+    "msl_max_hpa": 16.5,
+    "tcwv_min": -8.1,
+    "tcwv_max": 10.1
+  }
+}
